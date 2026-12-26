@@ -1,0 +1,10 @@
+{
+  // Cloudflare serves the built files directly. There is no Worker script and no backend:
+  // all user data stays in the browser.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "nback-trainer",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}
