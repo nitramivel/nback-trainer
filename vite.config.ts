@@ -20,7 +20,7 @@ export default defineConfig({
         id: './',
         name: 'N-Back Trainer',
         short_name: 'N-Back',
-        description: 'Practise the n-back working memory task. Works offline; your data stays on your device.',
+        description: 'Practice the n-back working memory task. Works offline; your data stays on your device.',
         lang: 'en',
         start_url: './',
         scope: './',
