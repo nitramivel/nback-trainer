@@ -132,6 +132,7 @@ test('exports, resets with confirmation, and imports', async ({ page }) => {
   await expect(page.getByText('This file is not valid JSON.')).toBeVisible()
   await page.locator('input[type=file]').setInputFiles({ name: 'b.json', mimeType: 'application/json', buffer: Buffer.from(text) })
   await page.getByRole('button', { name: 'Replace everything' }).click()
+  await expect(page.getByText('Backup restored')).toBeVisible() // shown once the write has finished
   await page.goto('/#/')
   await page.reload()
   await expect(page.getByText('Dual 5-back')).toBeVisible()

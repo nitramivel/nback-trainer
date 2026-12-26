@@ -25,11 +25,26 @@ npx playwright install chromium   # once, if you don't have a browser for the te
 npm run build && npm run test:e2e # layout, accessibility, offline and real-time round tests
 ```
 
-### Hosting, and trying it on a phone
+### Hosting on Cloudflare
 
-`dist/` is a static site. Put it on any static host, at a domain root or in a sub-folder. It must be served over
-**HTTPS**: browsers only allow offline use, installation and the screen wake lock on secure origins, so opening the dev
-server's LAN address on a phone won't show those features.
+Cloudflare builds the app from GitHub and serves it, so no machine of yours is involved. In the
+[Cloudflare dashboard](https://dash.cloudflare.com):
+
+1. Workers & Pages → Create → import a Git repository, and choose this one.
+2. Keep the name `nback-trainer` (it must match `wrangler.jsonc`) and the production branch `main`.
+3. Build command: `npm run build`. Deploy command: `npx wrangler deploy`.
+4. Deploy, then open the `workers.dev` address it gives you. A custom domain can be added in the Worker's settings.
+
+After that, every push to `main` goes live. Installed apps show "A new version is ready" next time they are opened.
+
+Only the app's files are on Cloudflare. Training data stays in each browser, tied to the web address, so to keep progress
+made at another address (such as `localhost`), export a JSON backup there and import it at the new one.
+
+`npm run preview:cloudflare` serves the last build on Cloudflare's runtime locally, and `npm run deploy` deploys by hand.
+Any other static host works too: upload `dist/` and serve it over **HTTPS**, which browsers require for offline use,
+installation and the screen wake lock.
+
+### Installing on a phone
 
 - Android: Chrome menu → Install app
 - iPhone and iPad: Share → Add to Home Screen
